@@ -22,7 +22,7 @@ The project will include:
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
 | Smart Contract|  Started   | `createAgreement()` function implemented    |
-| Smart Contract Testing       |  Started   | One unit test written using  |
+| Smart Contract Testing       |  Started   | 4 unit test written using  |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
@@ -31,8 +31,8 @@ The project will include:
 
 ## Next Steps
 
-- Add more unit tests: deadlines, invalid payee, success case
-- Implement functions for fund release, confirmation, and dispute handling
+- Add more unit tests: success case, agreements mapping
+- Implement functions for fund release, confirmation, and dispute handling and agreements view
 - Design basic UI for user interaction
 - Plan deployment on a testnet
 
