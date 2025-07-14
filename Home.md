@@ -21,18 +21,21 @@ The project will include:
 
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
-| Smart Contract|  Started   | `createAgreement()` function implemented    |
-| Smart Contract Testing       |  Started   | 4 unit test written using  |
+| Smart Contract|  Started   | `createAgreement()` and `payeeRequestCompletion()` function implemented    |
+| Smart Contract Testing       |  Started   | 8 unit test written using  |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
 ---
+- `createAgreemet()`: Called by the payer to create a new escrow agreement; if the deadline and amount are valid, the agreement is stored with an initial state of Funded. 
+
+- `PayeeRequestCompletion()`: Called by the payee to indicate that the agreed work is done; if the caller is the correct payee and the deadline hasn’t passed, it sets payeeConfirmed to true.
 
 
 ## Next Steps
 
-- Add more unit tests: success case, agreements mapping
-- Implement functions for fund release, confirmation, and dispute handling and agreements view
+- Add more unit tests
+- Implement functions for fund release, payer completion, and dispute handling 
 - Design basic UI for user interaction
 - Plan deployment on a testnet
 
