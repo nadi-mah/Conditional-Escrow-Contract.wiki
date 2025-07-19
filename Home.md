@@ -21,21 +21,27 @@ The project will include:
 
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
-| Smart Contract|  Started   | `createAgreement()` and `payeeRequestCompletion()` function implemented    |
-| Smart Contract Testing       |  Started   | 8 unit test written using  |
+| Smart Contract|  Started   | `createAgreement()` and `payeeRequestCompletion()` and `payerRequestCompletion()` function implemented    |
+| Smart Contract Testing       |  Started   | 16 unit test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
 ---
 - `createAgreemet()`: Called by the payer to create a new escrow agreement; if the deadline and amount are valid, the agreement is stored with an initial state of Funded. 
 
-- `PayeeRequestCompletion()`: Called by the payee to indicate that the agreed work is done; if the caller is the correct payee and the deadline hasn’t passed, it sets payeeConfirmed to true.
+- `payeeRequestCompletion()`: Called by the payee to indicate that the agreed work is done; if the caller is the correct payee and the deadline hasn’t passed, it sets payeeConfirmed to true.
 
+- `payerRequestCompletion()`: Allows the payer to confirm completion of the agreement after the payee has confirmed; if the caller is the correct payer, it sets payerConfirmed to true.
+
+## Improvement Points
+- Standardize test naming with `test_<Condition>_<ExpectedOutcome>` for clarity.
+- Avoid `vm.warp()` going backwards in time, use realistic forward time progression.
+- Reduce duplication in test setup using reusable helper functions like `createTestAgreement()`.
 
 ## Next Steps
 
-- Add more unit tests
-- Implement functions for fund release, payer completion, and dispute handling 
+- Add `releaseFund()` and `raiseDispute()` function
+- Add Integration test for full agreement lifecycle from creation -> confirmations -> completion/release/dispute
 - Design basic UI for user interaction
 - Plan deployment on a testnet
 
