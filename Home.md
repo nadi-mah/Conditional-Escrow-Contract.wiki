@@ -57,6 +57,8 @@ The project will include:
 
 ## Design Notes
 
+![Agreement Flow](https://github.com/nadi-mah/Conditional-Escrow-Contract/blob/main/docs/images/Flow.png?raw=true)
+
 ### Arbiter Authority (v1 Design Decision)
 In the current version of the contract, **the arbiter has full authority** to resolve disputes and determine the final recipient of the funds. This centralized decision-making is intentional for simplicity and speed.
 
