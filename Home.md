@@ -21,8 +21,8 @@ The project will include:
 
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
-| Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()` function implemented    |
-| Smart Contract Testing       |  Started   | 36 unit test written |
+| Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()` function implemented    |
+| Smart Contract Testing       |  Started   | 42 unit test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
@@ -33,21 +33,25 @@ The project will include:
 
 - `payerRequestCompletion()`: Allows the payer to confirm completion of the agreement after the payee has confirmed; if the caller is the correct payer, it sets payerConfirmed to true.
 
-- `releaseFunds()`: Allows the payee to claim the funds only after both parties have confirmed; updates the agreement's state to `Completed` and transfer funds.
+- `releaseFunds()`: Allows the payee to claim the funds only after both parties have confirmed; updates the agreement's state to `Completed` and transfers funds.
 
 - `raiseDispute()`: Allows either the payer or payee to initiate a dispute after the agreement deadline.
 
 - `resolveDispute()`: Lets the arbiter resolve a dispute by selecting a winner (`payer` or `payee`); finalizes the agreement by transferring funds.
 
+- `cancelExpiredAgreement()`: Allows anyone to cancel the agreement after the deadline and transfers funds to the payer.
+
 ## Improvement Points
-- Standardize test naming with `test_<Condition>_<ExpectedOutcome>` for clarity.
-- Avoid `vm.warp()` going backwards in time, use realistic forward time progression.
-- Reduce duplication in test setup using reusable helper functions like `createTestAgreement()`.
 - Validate that no external or malicious actor can spoof roles, bypass confirmations, or exploit reentrancy.
+- Explore and integrate additional OpenZeppelin contracts such as `Ownable`, `Pausable`, or `AccessControl` for better permission and upgrade handling.
+- Make the `cancelExpiredAgreement()` time-trigger by Chainlink Automation.
 
 ## Next Steps
 
-- Add Integration test for full agreement lifecycle from creation -> confirmations -> completion/release/dispute
+- Add Integration test for full agreement lifecycle from creation -> confirmations -> completion/release/dispute.
+- Add a function for updating the agreement deadline.
+- Add a function for the payer to cancel the agreement before the payee confirms.
+- Add a view function for user agreements.
 - Design basic UI for user interaction
 - Plan deployment on a testnet
 
