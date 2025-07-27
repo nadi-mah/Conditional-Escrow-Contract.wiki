@@ -22,7 +22,7 @@ The project will include:
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
 | Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()` function implemented    |
-| Smart Contract Testing       |  Started   | 42 unit test written |
+| Smart Contract Testing       |  Started   | 42 unit and 3 integration test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
