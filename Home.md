@@ -21,7 +21,7 @@ The project will include:
 
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
-| Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()` function implemented    |
+| Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()`, `extendDeadline()` function implemented    |
 | Smart Contract Testing       |  Started   | 43 unit and 6 integration test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
@@ -41,6 +41,7 @@ The project will include:
 
 - `cancelExpiredAgreement()`: Allows anyone to cancel the agreement after the deadline and transfers funds to the payer.
 
+- `extendDeadline()`: Allows the payer to extend the agreement's deadline before payee's completion request.
 ## Improvement Points
 - Validate that no external or malicious actor can spoof roles, bypass confirmations, or exploit reentrancy.
 - Explore and integrate additional OpenZeppelin contracts such as `Ownable`, `Pausable`, or `AccessControl` for better permission and upgrade handling.
@@ -48,7 +49,7 @@ The project will include:
 
 ## Next Steps
 
-- Add a function for updating the agreement deadline.
+- Add tests for `extendDeadline()`.
 - Add a function for the payer to cancel the agreement before the payee confirms.
 - Add a view function for user agreements.
 - Design basic UI for user interaction
@@ -69,7 +70,8 @@ However, in future iterations, I aim to:
 
 These upgrades will align the protocol more closely with decentralized governance principles.
 
-
+### Extend Deadline
+While blockchain contracts aim for immutability, supporting deadline extensions with mutual agreement can enhance usability in real-world scenarios. The feature has been implemented with care to avoid compromising fairness or decentralization.
 
 ---
 
