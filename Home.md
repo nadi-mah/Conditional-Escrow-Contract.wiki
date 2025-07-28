@@ -70,6 +70,14 @@ However, in future iterations, I aim to:
 
 These upgrades will align the protocol more closely with decentralized governance principles.
 
+### Design Considerations
+If neither party confirms and the deadline passes, the payer has two options:
+- Use `cancelExpiredAgreement()` to directly retrieve the funds.
+- Use `raiseDispute()` if there's need for arbitration.
+
+For simplicity and gas-efficiency, cancellation is recommended when no action was taken by the payee.
+
+
 ---
 
 
