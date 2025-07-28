@@ -22,7 +22,7 @@ The project will include:
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
 | Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()` function implemented    |
-| Smart Contract Testing       |  Started   | 42 unit and 3 integration test written |
+| Smart Contract Testing       |  Started   | 43 unit and 6 integration test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
@@ -48,7 +48,6 @@ The project will include:
 
 ## Next Steps
 
-- Add Integration test for full agreement lifecycle from creation -> confirmations -> completion/release/dispute.
 - Add a function for updating the agreement deadline.
 - Add a function for the payer to cancel the agreement before the payee confirms.
 - Add a view function for user agreements.
@@ -70,12 +69,6 @@ However, in future iterations, I aim to:
 
 These upgrades will align the protocol more closely with decentralized governance principles.
 
-### Design Considerations
-If neither party confirms and the deadline passes, the payer has two options:
-- Use `cancelExpiredAgreement()` to directly retrieve the funds.
-- Use `raiseDispute()` if there's need for arbitration.
-
-For simplicity and gas-efficiency, cancellation is recommended when no action was taken by the payee.
 
 
 ---
