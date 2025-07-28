@@ -21,11 +21,28 @@ Validations ensure that:
 
 ---
 
+## 5. `raiseDispute()`
+This function allows either the `payer` or the `payee` to raise a dispute after the agreement deadline has **passed**, but only under specific conditions. The main purpose of this function is to give participants a way to hand the agreement to the arbiter when consensus is not reached. Disputes are not always valid, they are rejected if the agreement is in an invalid state.
+
+###  How It Works
+A dispute can be raised only if all of the following conditions are met:
+- The caller must be either the `payer` or `payee`.
+- The current time must be after the agreement’s deadline.
+- The agreement must be in the `Funded state.
+- Only one of the parties has confirmed the agreement.
+
+If both have confirmed, the agreement is already complete, no dispute is needed.
+If neither has confirmed, it means the payee likely didn't deliver; in this case, the payer should call `cancelExpiredAgreement()` to reclaim the funds (no need to involve the arbiter).
+If the dispute is valid, the contract moves to the `InDispute` state, and the arbiter is expected to resolve it using the `resolveDispute()` function.
+
+### Additional Notes
+The design intentionally prevents raising a dispute when both parties are silent, encouraging the use of `cancelExpiredAgreement()` to reduce arbiter intervention.
+
+
 ## Coming Soon:
 - `payeeRequestCompletion()`
 - `payerRequestCompletion()`
 - `releaseFunds()`
-- `raiseDispute()`
 - `resolveDispute()`
 - `cancelExpiredAgreement()`
 
