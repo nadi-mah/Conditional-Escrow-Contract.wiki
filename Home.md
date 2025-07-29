@@ -49,15 +49,13 @@ The project will include:
 
 ## Next Steps
 
-- Add tests for `extendDeadline()`.
-- Add a function for the payer to cancel the agreement before the payee confirms.
 - Add a view function for user agreements.
 - Design basic UI for user interaction
 - Plan deployment on a testnet
 
 ## Design Notes
 
-![Agreement Flow](https://github.com/nadi-mah/Conditional-Escrow-Contract/blob/main/docs/images/Flow.png?raw=true)
+![Agreement Flow](https://github.com/nadi-mah/Conditional-Escrow-Contract/blob/main/docs/images/Flow-v1.2.png?raw=true)
 
 ### Arbiter Authority (v1 Design Decision)
 In the current version of the contract, **the arbiter has full authority** to resolve disputes and determine the final recipient of the funds. This centralized decision-making is intentional for simplicity and speed.
@@ -72,6 +70,13 @@ These upgrades will align the protocol more closely with decentralized governanc
 
 ### Extend Deadline
 While blockchain contracts aim for immutability, supporting deadline extensions with mutual agreement can enhance usability in real-world scenarios. The feature has been implemented with care to avoid compromising fairness or decentralization.
+
+### Restriction on Early Cancellation by Payer
+To ensure fairness and prevent potential harm to the payee, the current contract does not allow the payer to cancel the agreement before the deadline or before the payee has confirmed.
+Allowing early cancellation would create a risk where the payee might have already started the work without having the chance to confirm, leading to unjust loss.
+Instead, funds remain locked in the contract until the deadline expires, after which the payer may reclaim them using the `cancelExpiredAgreement()` function if no confirmation has occurred.
+
+
 
 ---
 
