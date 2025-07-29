@@ -22,7 +22,7 @@ The project will include:
 | Component     | Status       | Notes                                      |
 |---------------|--------------|--------------------------------------------|
 | Smart Contract|  Started   | `createAgreement()`, `payeeRequestCompletion()`, `payerRequestCompletion()`, `releaseFunds()`, `raiseDispute()`, `resolveDispute()`, `cancelExpiredAgreement()`, `extendDeadline()` function implemented    |
-| Smart Contract Testing       |  Started   | 43 unit and 6 integration test written |
+| Smart Contract Testing       |  Started   | 50 unit and 6 integration test written |
 | Frontend      |  Planned   | To be built after contract stabilization    |
 | Backend       |  Planned   | For data indexing and extended logic        |
 
@@ -73,7 +73,9 @@ While blockchain contracts aim for immutability, supporting deadline extensions 
 
 ### Restriction on Early Cancellation by Payer
 To ensure fairness and prevent potential harm to the payee, the current contract does not allow the payer to cancel the agreement before the deadline or before the payee has confirmed.
+
 Allowing early cancellation would create a risk where the payee might have already started the work without having the chance to confirm, leading to unjust loss.
+
 Instead, funds remain locked in the contract until the deadline expires, after which the payer may reclaim them using the `cancelExpiredAgreement()` function if no confirmation has occurred.
 
 
