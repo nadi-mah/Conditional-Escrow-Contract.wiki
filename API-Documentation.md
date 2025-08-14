@@ -19,50 +19,45 @@
 
 4. Post an Agreement
 - Method: `POST`
-- Endpoint: `/agreements`
+- Endpoint: `/agreements/createAgreement`
 - Description: Creates a new agreement in the database.
 
 5. Get the Details of a Specific Agreement
 - Method: `GET`
-- Endpoint: `/agreements/:id`
+- Endpoint: `/agreements/:agreementId`
 - Description: Fetches detailed information about a specific agreement.
 
 6. Request Completion by Payer
 - Method: `PUT`
-- Endpoint: `/agreements/:id/request-completion-payer`
+- Endpoint: `/agreements/:agreementId/request-completion-payer`
 - Description: Marks payer's request to complete the agreement.
 
 7. Request Completion by Payee
 - Method: `PUT`
-- Endpoint: `/agreements/:id/request-completion-payee`
+- Endpoint: `/agreements/:agreementId/request-completion-payee`
 - Description: Marks payee's request to complete the agreement.
 
 8. Release Funds by Payee
 - Method: `PUT`
-- Endpoint: `/agreements/:id/release-funds`
+- Endpoint: `/agreements/:agreementId/release-funds`
 - Description: Releases funds to payee.
 
 9. Raise Dispute by Payee
 - Method: `PUT`
-- Endpoint: /agreements/:id/raise-dispute-payee
+- Endpoint: `/agreements/:agreementId/raise-dispute`
 - Description: Payee raises a dispute.
 
-10. Raise Dispute by Payer
+10. Resolve Dispute by Arbiter
 - Method: `PUT`
-- Endpoint: `/agreements/:id/raise-dispute-payer`
-- Description: Payer raises a dispute.
-
-11. Resolve Dispute by Arbiter
-- Method: `PUT`
-- Endpoint: `/agreements/:id/resolve-dispute`
+- Endpoint: `/agreements/:agreementId/resolve-dispute`
 - Description: Arbiter resolves a dispute.
 
-12. Cancel Expired Agreement
+11. Cancel Expired Agreement
 - Method: `PUT`
-- Endpoint: `/agreements/:id/cancel-expired`
+- Endpoint: `/agreements/:agreementId/cancel-expired`
 - Description: Cancels agreement after expiration.
 
-13. Extend Duration Request by Payer
+12. Extend Duration Request by Payer
 - Method: `PUT`
-- Endpoint: `/agreements/:id/extend-duration`
+- Endpoint: `/agreements/:agreementId/extend-duration`
 - Description: Payer requests an extension of the agreement's deadline
